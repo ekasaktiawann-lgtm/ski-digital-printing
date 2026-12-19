@@ -71,8 +71,21 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 const el=id=>document.getElementById(id);
 el('year').textContent=new Date().getFullYear();
 function filterProducts(term,category){let shown=0;document.querySelectorAll('.product').forEach(card=>{const matchesText=!term||(card.dataset.name+' '+card.innerText).toLowerCase().includes(term.toLowerCase());const matchesCategory=category==='all'||!category||card.dataset.category===category;const visible=matchesText&&matchesCategory;card.style.display=visible?'':'none';if(visible)shown++});el('noResult').style.display=shown?'none':'block'}
-el('searchBtn').addEventListener('click',()=>filterProducts(el('searchProduct').value,'all'));
-el('searchProduct').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();filterProducts(el('searchProduct').value,'all')}});
+function searchAndJump(){
+ const term=el('searchProduct').value.trim();
+ filterProducts(term,'all');
+ const firstMatch=[...document.querySelectorAll('.product')].find(card=>card.style.display!=='none');
+ if(firstMatch){
+  const category=firstMatch.dataset.category||'all';
+  document.querySelectorAll('.filter').forEach(button=>button.classList.toggle('active',button.dataset.filter===category));
+  filterProducts(term,category);
+  firstMatch.scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  el('katalog').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+}
+el('searchBtn').addEventListener('click',searchAndJump);
+el('searchProduct').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAndJump()}});
 document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>{el('searchProduct').value=b.dataset.value;filterProducts(b.dataset.value,'all')}));
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterProducts('',b.dataset.filter)}));
 document.querySelectorAll('.quickcat').forEach(a=>a.addEventListener('click',()=>{const cat=a.dataset.jump;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===cat));filterProducts('',cat)}));
