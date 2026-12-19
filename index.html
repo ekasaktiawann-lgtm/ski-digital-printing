@@ -37,7 +37,30 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 .price small{font:700 9px 'DM Sans';color:#8b95a6}
 .price-note{font-size:9px;color:#8b95a6;margin-top:1px}
 @media(max-width:560px){.productpic{height:120px}.price{font-size:14px}}
-\n</style>
+\n
+/* Checkout dialog */
+.checkout-overlay{position:fixed;inset:0;z-index:100;background:#101b36b8;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.checkout-overlay.open{display:flex}
+.checkout-panel{width:min(650px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 24px 80px #0004}
+.checkout-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;z-index:2}
+.checkout-head h2{font:900 21px Manrope;color:var(--navy);margin:3px 0}
+.checkout-head p{font-size:11px;color:var(--muted);margin:0}
+.checkout-close{border:0;background:#f0f2f7;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer;color:var(--navy);flex:none}
+.checkout-content{padding:18px 22px 22px}
+.checkout-steps{display:flex;gap:7px;margin-bottom:16px}
+.checkout-step{flex:1;background:#f1f3f8;border-radius:5px;padding:8px;font-size:10px;font-weight:800;color:#68748b;text-align:center}
+.checkout-step.active{background:#fff0e4;color:#b45a17}
+.checkout-intro{background:#f7f8fb;border:1px solid var(--line);border-radius:7px;padding:12px;margin-bottom:16px;font-size:12px;color:#536078}
+.checkout-intro strong{color:var(--navy)}
+.checkout-form{border:0;padding:0;border-radius:0}
+.checkout-form .formgrid{gap:11px}
+.checkout-actions{display:flex;gap:9px;margin-top:14px}
+.checkout-actions .btn{flex:1}
+.checkout-note{font-size:10px;color:#7b879b;margin-top:10px}
+.product{cursor:pointer}
+@media(max-width:560px){.checkout-overlay{padding:8px;align-items:flex-end}.checkout-panel{max-height:94vh;border-radius:12px 12px 0 0}.checkout-content{padding:14px}.checkout-head{padding:15px}.checkout-head h2{font-size:18px}}
+
+</style>
 </head>
 <body>
 <div class="announce">✦ SKI DIGITAL PRINTING MALANG <span>— Solusi cetak & media promosi untuk bisnis Anda</span></div>
@@ -69,6 +92,29 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 <div class="field full"><label for="catatan">Catatan pesanan</label><textarea id="catatan" placeholder="Detail desain, warna, finishing, atau permintaan khusus..."></textarea></div><div class="field full"><label for="file">Nama file desain (opsional)</label><input id="file" placeholder="Contoh: desain-banner-final.pdf"><span class="hint">Lampirkan file desain langsung di chat WhatsApp setelah formulir dikirim.</span></div>
 <div class="field full"><div class="estimate"><span>Estimasi luas total</span><strong id="luas">0 m²</strong></div><span class="hint">Harga final dikonfirmasi admin berdasarkan spesifikasi pesanan.</span></div><div class="field full"><button class="btn dark submit" type="submit">Kirim Pesanan via WhatsApp →</button></div></div></form></div></div></section>
 </main>
+
+<div class="checkout-overlay" id="checkoutOverlay" aria-hidden="true">
+ <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="checkout-head"><div><span class="eyebrow">Checkout / konsultasi pesanan</span><h2 id="checkoutTitle">Pesan produk pilihan Anda</h2><p>Lengkapi detail berikut agar admin dapat membantu dengan tepat.</p></div><button class="checkout-close" type="button" id="checkoutClose" aria-label="Tutup">×</button></div>
+  <div class="checkout-content">
+   <div class="checkout-steps"><div class="checkout-step active">1. Detail produk</div><div class="checkout-step">2. Kontak</div><div class="checkout-step">3. Konfirmasi WA</div></div>
+   <div class="checkout-intro">Anda memilih: <strong id="checkoutProductName">Produk</strong><br>Isi ukuran dan kebutuhan cetak. <strong>Belum ada pembayaran di website ini.</strong> Admin akan mengonfirmasi harga, bahan, dan estimasi pengerjaan melalui WhatsApp.</div>
+   <form id="checkoutForm" class="checkout-form"><div class="formgrid">
+    <div class="field"><label for="coNama">Nama pemesan *</label><input id="coNama" required placeholder="Nama Anda"></div>
+    <div class="field"><label for="coWa">Nomor WhatsApp *</label><input id="coWa" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+    <div class="field"><label for="coUkuran">Ukuran / spesifikasi</label><input id="coUkuran" placeholder="Contoh: 2 x 1 meter / A3"></div>
+    <div class="field"><label for="coJumlah">Jumlah *</label><input id="coJumlah" type="number" min="1" value="1" required></div>
+    <div class="field full"><label for="coBahan">Pilihan bahan / finishing</label><input id="coBahan" placeholder="Belum tahu? Tulis: minta rekomendasi admin"></div>
+    <div class="field full"><label for="coDesain">File desain</label><select id="coDesain"><option value="Sudah siap, akan dikirim lewat WhatsApp">Desain sudah siap</option><option value="Belum ada, perlu konsultasi desain">Belum ada desain</option><option value="Perlu bantuan menyesuaikan file">Perlu bantuan menyesuaikan file</option></select><span class="hint">File dapat dilampirkan langsung setelah WhatsApp terbuka.</span></div>
+    <div class="field full"><label for="coCatatan">Catatan tambahan</label><textarea id="coCatatan" placeholder="Ceritakan kebutuhan, warna, lokasi pemasangan, atau tenggat waktu..."></textarea></div>
+   </div>
+   <div class="checkout-actions"><button class="btn outline" type="button" id="checkoutCancel">Batal</button><button class="btn dark" type="submit">Lanjutkan ke WhatsApp →</button></div>
+   <p class="checkout-note">Dengan melanjutkan, ringkasan pesanan akan disiapkan di WhatsApp SKI Digital Printing. Pesanan diproses setelah detail dan harga dikonfirmasi admin.</p>
+   </form>
+  </div>
+ </div>
+</div>
+
 <footer><div class="wrap"><div class="footgrid"><div><div class="footbrand">SKI DIGITAL PRINTING</div><p>Solusi cetak untuk kebutuhan promosi, bisnis, acara, dan personal di Malang.</p></div><div><h4>Jelajahi</h4><a href="#katalog">Katalog Produk</a><a href="#proses">Cara Pemesanan</a><a href="#portofolio">Hasil Cetak</a></div><div><h4>Workshop & Kontak</h4><p>Jl. Galunggung 76C, Malang</p><p>WhatsApp: 0896-0620-4739</p><a href="https://wa.me/6289606204739">Hubungi Admin ↗</a></div></div><div class="copy">© <span id="year"></span> SKI Digital Printing. All rights reserved.</div></div></footer>
 <div class="mobilebar"><a class="btn outline" href="#katalog">Lihat Produk</a><a class="btn dark" href="#kontak">Pesan via WA</a></div>
 <script>
@@ -82,7 +128,17 @@ el('searchProduct').addEventListener('keydown',e=>{if(e.key==='Enter'){e.prevent
 document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>{el('searchProduct').value=b.dataset.value;filterProducts(b.dataset.value,'all')}));
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterProducts('',b.dataset.filter)}));
 document.querySelectorAll('.quickcat').forEach(a=>a.addEventListener('click',()=>{const cat=a.dataset.jump;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===cat));filterProducts('',cat)}));
-document.querySelectorAll('.order-product').forEach(a=>a.addEventListener('click',()=>{el('produk').value=a.dataset.product}));
+
+let checkoutProduct='Produk custom';
+function openCheckout(product){checkoutProduct=product||'Produk custom';el('checkoutProductName').textContent=checkoutProduct;el('checkoutOverlay').classList.add('open');el('checkoutOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>el('coNama').focus(),80)}
+function closeCheckout(){el('checkoutOverlay').classList.remove('open');el('checkoutOverlay').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelectorAll('.order-product').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openCheckout(a.dataset.product)}));
+document.querySelectorAll('.product').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openCheckout(card.querySelector('h3')?.textContent||'Produk custom')}));
+el('checkoutClose').addEventListener('click',closeCheckout);el('checkoutCancel').addEventListener('click',closeCheckout);
+el('checkoutOverlay').addEventListener('click',e=>{if(e.target===el('checkoutOverlay'))closeCheckout()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('checkoutOverlay').classList.contains('open'))closeCheckout()});
+el('checkoutForm').addEventListener('submit',e=>{e.preventDefault();const f={nama:el('coNama').value.trim(),wa:el('coWa').value.trim(),ukuran:el('coUkuran').value.trim()||'Mohon rekomendasi admin',jumlah:el('coJumlah').value,bahan:el('coBahan').value.trim()||'Mohon rekomendasi admin',desain:el('coDesain').value,catatan:el('coCatatan').value.trim()||'-'};const msg=['*PERMINTAAN CHECKOUT - SKI DIGITAL PRINTING*','','Halo Admin SKI, saya ingin memesan / konsultasi produk berikut.','Produk: '+checkoutProduct,'Nama: '+f.nama,'Nomor WhatsApp: '+f.wa,'Ukuran / spesifikasi: '+f.ukuran,'Jumlah: '+f.jumlah,'Bahan / finishing: '+f.bahan,'Status desain: '+f.desain,'Catatan: '+f.catatan,'','Mohon bantu informasikan rekomendasi bahan, total harga, dan estimasi pengerjaan. Saya akan menunggu konfirmasi sebelum menyetujui pesanan. Terima kasih.'].join('\\n');window.open('https://wa.me/6289606204739?text='+encodeURIComponent(msg),'_blank','noopener');closeCheckout()});
+
 el('orderForm').addEventListener('submit',e=>{e.preventDefault();const f={nama:el('nama').value.trim(),telepon:el('telepon').value.trim(),produk:el('produk').value,bahan:el('bahan').value.trim()||'-',lebar:el('lebar').value,tinggi:el('tinggi').value,jumlah:el('jumlah').value,deadline:el('deadline').value||'-',catatan:el('catatan').value.trim()||'-',file:el('file').value.trim()||'Belum disebutkan'};const luas=(Number(f.lebar)*Number(f.tinggi)*Number(f.jumlah)/10000).toLocaleString('id-ID',{maximumFractionDigits:2});const msg=['*PESANAN SKI DIGITAL PRINTING*','','Nama: '+f.nama,'WhatsApp: '+f.telepon,'Produk: '+f.produk,'Bahan/finishing: '+f.bahan,'Ukuran: '+f.lebar+' x '+f.tinggi+' cm','Jumlah: '+f.jumlah,'Estimasi luas total: '+luas+' m²','Tanggal dibutuhkan: '+f.deadline,'File desain: '+f.file,'Catatan: '+f.catatan,'','Mohon konfirmasi harga dan estimasi pengerjaan. Terima kasih.'].join('\n');window.open('https://wa.me/6289606204739?text='+encodeURIComponent(msg),'_blank','noopener')});
 </script>
 </body></html>
