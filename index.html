@@ -78,7 +78,7 @@ document.querySelectorAll('.quickcat').forEach(a=>a.addEventListener('click',()=
 
 
 function goToCheckout(product,category){const url='checkout.html?product='+encodeURIComponent(product||'Produk custom')+'&category='+encodeURIComponent(category||'Lainnya');window.open(url,'_blank','noopener')}
-document.querySelectorAll('.order-product').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const card=a.closest('.product');const category=card?.querySelector('.tag')?.textContent||'Lainnya';const product=a.dataset.product||card?.querySelector('h3')?.textContent||'Produk custom';goToCheckout(product,category)}));
+document.querySelectorAll('.order-product').forEach(a=>{const card=a.closest('.product');const category=card?.querySelector('.tag')?.textContent||'Lainnya';const product=a.dataset.product||card?.querySelector('h3')?.textContent||'Produk custom';const message='Halo Admin SKI Digital Printing, saya ingin memesan: '+product+'. Kategori: '+category+'. Mohon informasi harga dan proses pemesanannya. Terima kasih.';a.href='https://wa.me/6289606204739?text='+encodeURIComponent(message);a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',e=>e.stopPropagation())});
 document.querySelectorAll('.product').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const product=card.querySelector('h3')?.textContent||'Produk custom';const category=card.querySelector('.tag')?.textContent||'Lainnya';goToCheckout(product,category)}));
 
 </script>
