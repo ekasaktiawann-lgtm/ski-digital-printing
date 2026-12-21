@@ -38,6 +38,78 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 .price-note{font-size:9px;color:#8b95a6;margin-top:1px}
 @media(max-width:560px){.productpic{height:120px}.price{font-size:14px}}
 \n
+
+/* SKI responsive hero banner slider */
+.ski-slider-section{padding:18px 0 24px;background:#fff}
+.ski-slider{position:relative;overflow:hidden;border-radius:14px;background:#15264a;isolation:isolate}
+.ski-slider-track{display:flex;transition:transform .65s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.ski-slide{flex:0 0 100%;min-width:100%;min-height:390px;padding:48px 6.5% 76px;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:24px;overflow:hidden;position:relative}
+.ski-slide-one{background:linear-gradient(115deg,#14264b,#1d3b70 55%,#315b91);color:#fff}
+.ski-slide-two{background:linear-gradient(115deg,#202b47,#354b76 58%,#526d9b);color:#fff}
+.ski-slide-three{background:linear-gradient(115deg,#351b43,#65345f 58%,#a34f73);color:#fff}
+.ski-slide-copy{position:relative;z-index:2;max-width:540px}
+.ski-slide-kicker{display:inline-block;color:#ffc18f;font-size:10px;font-weight:900;letter-spacing:1.7px;margin-bottom:13px}
+.ski-slide h1{font:900 clamp(32px,4.3vw,54px)/1.06 Manrope,sans-serif;letter-spacing:-1.8px;margin:0 0 14px;color:#fff}
+.ski-slide h1 em{font-style:normal;color:#ffad68}
+.ski-slide p{max-width:430px;color:#e0e7f4;font-size:14px;margin:0}
+.ski-slide-btn{display:inline-flex;align-items:center;gap:15px;margin-top:23px;padding:12px 18px;border-radius:7px;background:#ff963f;color:#21182a;font-size:12px;font-weight:900;box-shadow:0 8px 20px #0002}
+.ski-slide-visual{height:270px;position:relative;display:grid;place-items:center;isolation:isolate}
+.ski-slide-visual:before,.ski-slide-visual:after{content:"";position:absolute;border:1px solid #ffffff28;border-radius:50%;width:250px;height:250px;z-index:-1}
+.ski-slide-visual:after{width:330px;height:330px}
+.banner-sheet{width:min(330px,90%);height:190px;padding:18px 22px;background:linear-gradient(135deg,#ffb04e,#f47735);color:#17213a;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-5deg);border:7px solid #fff;box-shadow:0 18px 34px #0005}
+.banner-sheet small,.banner-sheet span{font-size:9px;font-weight:900;letter-spacing:1.4px}
+.banner-sheet strong{font:900 clamp(27px,4vw,43px)/.95 Manrope;letter-spacing:-1px}
+.visual-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffed;color:#1b2945;padding:7px 12px;border-radius:5px;font-size:9px;font-weight:900;letter-spacing:1px}
+.display-stand{width:150px;height:230px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 13px 12px #0005)}
+.display-print{height:195px;width:130px;background:linear-gradient(145deg,#ffcf57,#f58b3c);border:6px solid #fff;padding:13px 9px;color:#1c2a49;display:flex;flex-direction:column;justify-content:space-between;transform:perspective(500px) rotateY(-7deg)}
+.display-print small,.display-print span{font-size:7px;font-weight:900;letter-spacing:1px}
+.display-print strong{font:900 27px/.95 Manrope}
+.display-stand i{height:35px;width:3px;background:#d9e1ef;position:relative}
+.display-stand i:after{content:"";position:absolute;width:90px;height:5px;background:#d9e1ef;bottom:0;left:-43px;border-radius:5px}
+.sticker-circle{width:175px;height:175px;border-radius:50%;background:#ffdc62;border:9px solid #fff;color:#452344;display:grid;place-content:center;text-align:center;font:900 23px/1.05 Manrope;transform:rotate(-12deg);box-shadow:0 14px 28px #0004}
+.sticker-circle b{font-size:29px}
+.sticker-card{position:absolute;right:5%;top:18px;background:#fff;color:#633254;padding:13px 17px;font:800 15px/1.1 Manrope;transform:rotate(9deg);box-shadow:0 9px 18px #0003}
+.sticker-card b{font-size:23px;color:#e45b87}
+.sticker-label{position:absolute;left:7%;bottom:40px;background:#ff9a5d;color:#3a2440;padding:8px 13px;font-size:10px;font-weight:900;transform:rotate(-7deg)}
+.ski-slider-controls{position:absolute;left:6.5%;right:6.5%;bottom:17px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.ski-slider-dots{display:flex;gap:7px;align-items:center}
+.ski-dot{width:23px;height:7px;border:0;border-radius:9px;background:#ffffff80;padding:0;transition:width .2s,background .2s}
+.ski-dot[aria-current="true"]{width:35px;background:#ffad68}
+.ski-slider-actions{display:flex;gap:7px}
+.ski-arrow{width:35px;height:35px;border:1px solid #ffffff80;border-radius:50%;background:#ffffff16;color:#fff;font-size:22px;line-height:1}
+.ski-arrow:hover{background:#fff;color:#17294f}
+@media(max-width:760px){
+ .ski-slider-section{padding:10px 0 16px}.ski-slider{border-radius:10px}
+ .ski-slide{min-height:330px;padding:30px 22px 65px;grid-template-columns:1fr .8fr;gap:8px}
+ .ski-slide h1{font-size:clamp(25px,5.5vw,39px);letter-spacing:-1px}
+ .ski-slide p{font-size:12px;line-height:1.5}.ski-slide-kicker{font-size:8px;letter-spacing:1.1px}
+ .ski-slide-btn{margin-top:15px;padding:10px 12px;font-size:10px;gap:8px}
+ .ski-slide-visual{height:220px}.banner-sheet{height:145px;padding:12px;border-width:5px}
+ .banner-sheet strong{font-size:clamp(21px,4vw,32px)}.display-stand{transform:scale(.83)}
+ .sticker-circle{width:130px;height:130px;font-size:18px;border-width:6px}.sticker-circle b{font-size:22px}
+ .sticker-card{right:0;top:23px;padding:9px;font-size:11px}.sticker-card b{font-size:17px}
+ .sticker-label{left:0;bottom:35px;font-size:8px}.ski-slide-visual:before{width:190px;height:190px}.ski-slide-visual:after{width:240px;height:240px}
+ .ski-slider-controls{left:22px;right:22px;bottom:13px}
+}
+@media(max-width:520px){
+ .ski-slide{min-height:0;height:365px;padding:27px 20px 62px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
+ .ski-slide-copy{width:100%}.ski-slide h1{font-size:clamp(27px,8vw,35px);margin:7px 0 9px;max-width:14ch}
+ .ski-slide p{font-size:11px;max-width:34ch}.ski-slide-btn{margin-top:12px;padding:9px 12px}
+ .ski-slide-visual{position:absolute;right:9px;bottom:34px;width:48%;height:150px;opacity:.96}
+ .banner-sheet{width:90%;height:100px;padding:8px;border-width:4px}
+ .banner-sheet small,.banner-sheet span{font-size:6px}.banner-sheet strong{font-size:22px}
+ .display-stand{transform:scale(.62);transform-origin:center bottom}
+ .sticker-circle{width:105px;height:105px;font-size:14px}.sticker-circle b{font-size:18px}
+ .sticker-card{top:0;right:0;padding:6px;font-size:8px}.sticker-card b{font-size:13px}
+ .sticker-label{bottom:12px;left:-3px;padding:5px 7px;font-size:7px}
+ .ski-slide-visual:before{width:135px;height:135px}.ski-slide-visual:after{width:175px;height:175px}
+ .visual-caption{bottom:-13px;font-size:6px;padding:5px 7px}
+ .ski-slider-controls{left:17px;right:17px;bottom:12px}
+ .ski-dot{width:17px;height:6px}.ski-dot[aria-current="true"]{width:27px}
+ .ski-arrow{width:29px;height:29px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.ski-slider-track{transition:none}}
+
 </style>
 </head>
 <body>
@@ -46,7 +118,14 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 <a class="floating-order" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20melakukan%20pemesanan.%20Mohon%20informasi%20produk%2C%20harga%2C%20dan%20proses%20pemesanan.%20Terima%20kasih." target="_blank" rel="noopener noreferrer" aria-label="Pesan sekarang melalui WhatsApp"><span class="wa-icon">☏</span><span>Pesan Sekarang</span><span aria-hidden="true">↗</span></a>
 <div class="searcharea"><div class="wrap"><div class="searchrow"><div class="searchbox"><span>⌕</span><input id="searchProduct" type="search" placeholder="Cari stiker, banner, tumbler, spanduk..."><button class="btn dark" id="searchBtn">Cari</button></div></div></div></div>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-main"><div class="hero-copy"><span class="eyebrow">Pusat Digital Printing Malang</span><h1>Prints • Promosi • <span>Custom</span></h1><p>Partner cetak untuk kebutuhan bisnis, promosi, acara, dan personal. Pilih produk, tentukan spesifikasi, lalu konsultasikan pesanan dengan tim SKI Digital Printing.</p><div class="hero-actions"><a class="btn" href="#katalog">Lihat Produk →</a><a class="btn outline" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20konsultasi%20cetak%20online.%20Mohon%20informasi%20lebih%20lanjut.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">Cetak Online</a></div></div><div class="hero-art"><div class="print-stack"><div class="print-card two"><small>SKI DIGITAL PRINTING</small><b>MAKE<br>YOUR<br>BRAND<br>VISIBLE</b><small>PRINT • CREATE • INSPIRE</small></div><div class="print-card one"><small>YOUR IDEAS</small><b>PRINT<br>IT<br>BIG!</b><small>BANNER / STICKER / MORE</small></div></div><div class="hero-sticker">✦ Custom Print untuk Bisnis</div></div></div></div></section>
+<section class="hero ski-slider-section"><div class="wrap">
+<div class="ski-slider" id="skiSlider" aria-roledescription="carousel" aria-label="Promosi SKI Digital Printing">
+<div class="ski-slider-track" id="skiSliderTrack">
+<article class="ski-slide ski-slide-one"><div class="ski-slide-copy"><span class="ski-slide-kicker">SKI DIGITAL PRINTING · MALANG</span><h1>Cetak Banner<br><em>Lebih Menarik!</em></h1><p>Wujudkan promosi toko, usaha, dan acara dengan hasil cetak yang tampil menonjol.</p><a class="ski-slide-btn" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20konsultasi%20cetak%20banner." target="_blank" rel="noopener noreferrer">Konsultasi Sekarang ↗</a></div><div class="ski-slide-visual visual-banner" aria-hidden="true"><div class="banner-sheet"><small>SKI PRINTING</small><strong>GRAND<br>OPENING</strong><span>YOUR BUSINESS STARTS HERE</span></div><div class="visual-caption">BANNER • SPANDUK • BACKDROP</div></div></article>
+<article class="ski-slide ski-slide-two"><div class="ski-slide-copy"><span class="ski-slide-kicker">DISPLAY PROMOSI</span><h1>Bikin Produk<br><em>Jadi Pusat Perhatian.</em></h1><p>X-banner, roll up banner, dan media display untuk toko, pameran, serta event Anda.</p><a class="ski-slide-btn" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20pesan%20X-banner." target="_blank" rel="noopener noreferrer">Pesan X-Banner ↗</a></div><div class="ski-slide-visual visual-display" aria-hidden="true"><div class="display-stand"><div class="display-print"><small>NEW COLLECTION</small><strong>MAKE<br>IT<br>HAPPEN</strong><span>SKI DIGITAL PRINTING</span></div><i></i></div><div class="visual-caption">X-BANNER • ROLL UP • Y-BANNER</div></div></article>
+<article class="ski-slide ski-slide-three"><div class="ski-slide-copy"><span class="ski-slide-kicker">DETAIL KECIL, DAMPAK BESAR</span><h1>Stiker & Cetak<br><em>Custom untuk Bisnis.</em></h1><p>Lengkapi kemasan dan identitas brand dengan stiker, label, brosur, serta kartu nama.</p><a class="ski-slide-btn" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20konsultasi%20cetak%20stiker." target="_blank" rel="noopener noreferrer">Mulai Konsultasi ↗</a></div><div class="ski-slide-visual visual-sticker" aria-hidden="true"><div class="sticker-circle">YOUR<br><b>BRAND</b><br>HERE</div><div class="sticker-card">FRESH<br><b>IDEAS</b></div><div class="sticker-label">CUSTOM PRINT</div><div class="visual-caption">STIKER • LABEL • KARTU NAMA</div></div></article>
+</div><div class="ski-slider-controls"><div class="ski-slider-dots" id="skiSliderDots" aria-label="Pilih banner"></div><div class="ski-slider-actions"><button type="button" class="ski-arrow" id="skiPrev" aria-label="Banner sebelumnya">‹</button><button type="button" class="ski-arrow" id="skiNext" aria-label="Banner berikutnya">›</button></div></div>
+</div></div></section>
 <section class="catalog" id="katalog"><div class="wrap"><div class="catalogtop"><div class="head"><span class="eyebrow">Katalog Produk</span><h2>Produk Custom & Konsultasi Cetak</h2><p>Pilih kategori atau cari produk yang Anda butuhkan. Klik pesan untuk konsultasi melalui WhatsApp.</p></div></div><div class="filters"><button class="pill active filter" data-filter="all">Semua Kategori</button><button class="pill filter" data-filter="banner">Banner & Spanduk</button><button class="pill filter" data-filter="stiker">Stiker & Label</button><button class="pill filter" data-filter="display">Display</button><button class="pill filter" data-filter="dokumen">Dokumen & Bisnis</button><button class="pill filter" data-filter="lainnya">Lainnya</button></div><div class="grid" id="productGrid">
 <article class="product" data-category="banner" data-name="banner spanduk baliho"><div class="productpic"><img src="https://images.prom.ua/6974815786_w640_h640_shirokoformatnij-druk.jpg" alt="Spanduk / Banner - contoh hasil cetak" loading="lazy"></div><div class="productbody"><span class="tag">Banner & Spanduk</span><h3>Spanduk / Banner</h3><div class="price"><small>Mulai</small>Rp 15.000</div><div class="price-note">Harga sementara · konfirmasi admin</div><p>Media promosi outdoor dan indoor untuk toko, event, dan usaha.</p><div class="productbottom"><small>Custom ukuran</small><a class="order-product" href="#kontak" data-product="Banner / Spanduk">Konsultasi & Pesan →</a></div></div></article>
 <article class="product" data-category="display" data-name="x-banner roll up y banner"><div class="productpic"><img src="https://www.anugerahprint.com/liteprint/application/liteprint/anugerah/assets/product_image/16558682701359-X_Banner60_x_160cm_Outdoor.jpg" alt="X-Banner - contoh hasil cetak" loading="lazy"></div><div class="productbody"><span class="tag">Banner & Display</span><h3>X-Banner</h3><div class="price"><small>Mulai</small>Rp 55.000</div><div class="price-note">Harga sementara · konfirmasi admin</div><p>Display promosi praktis untuk toko, pameran, dan kegiatan.</p><div class="productbottom"><small>Custom ukuran</small><a class="order-product" href="#kontak" data-product="X-Banner">Konsultasi & Pesan →</a></div></div></article>
@@ -95,5 +174,27 @@ function goToCheckout(product,category){const url='checkout.html?product='+encod
 document.querySelectorAll('.order-product').forEach(a=>{const card=a.closest('.product');const category=card?.querySelector('.tag')?.textContent||'Lainnya';const product=a.dataset.product||card?.querySelector('h3')?.textContent||'Produk custom';const message='Halo Admin SKI Digital Printing, saya ingin memesan: '+product+'. Kategori: '+category+'. Mohon informasi harga dan proses pemesanannya. Terima kasih.';a.href='https://wa.me/6289606204739?text='+encodeURIComponent(message);a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',e=>e.stopPropagation())});
 document.querySelectorAll('.product').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const product=card.querySelector('h3')?.textContent||'Produk custom';const category=card.querySelector('.tag')?.textContent||'Lainnya';goToCheckout(product,category)}));
 
+</script>
+<script>
+
+(function(){
+ const slider=document.getElementById('skiSlider');if(!slider)return;
+ const track=document.getElementById('skiSliderTrack'),slides=[...track.children];
+ const dotsWrap=document.getElementById('skiSliderDots'),prev=document.getElementById('skiPrev'),next=document.getElementById('skiNext');
+ let index=0,startX=null,timer=null;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ dotsWrap.innerHTML=slides.map((_,i)=>'<button type="button" class="ski-dot" aria-label="Tampilkan banner '+(i+1)+'"></button>').join('');
+ const dots=[...dotsWrap.querySelectorAll('.ski-dot')];
+ function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+index*100+'%)';dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===index)));slides.forEach((s,j)=>{s.setAttribute('aria-hidden',String(j!==index));s.querySelectorAll('a').forEach(a=>a.tabIndex=j===index?0:-1)})}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();if(!reduce)timer=setInterval(()=>show(index+1),5000)}
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));
+ prev.addEventListener('click',()=>{show(index-1);start()});next.addEventListener('click',()=>{show(index+1);start()});
+ slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);
+ slider.addEventListener('focusin',stop);slider.addEventListener('focusout',e=>{if(!slider.contains(e.relatedTarget))start()});
+ slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+ slider.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){show(index+(dx<0?1:-1));start()}startX=null},{passive:true});
+ show(0);start();
+})();
 </script>
 </body></html>
