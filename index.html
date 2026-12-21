@@ -181,20 +181,17 @@ document.querySelectorAll('.product').forEach(card=>card.addEventListener('click
  const slider=document.getElementById('skiSlider');if(!slider)return;
  const track=document.getElementById('skiSliderTrack'),slides=[...track.children];
  const dotsWrap=document.getElementById('skiSliderDots'),prev=document.getElementById('skiPrev'),next=document.getElementById('skiNext');
- let index=0,startX=null,timer=null;
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let index=0,startX=null;
  dotsWrap.innerHTML=slides.map((_,i)=>'<button type="button" class="ski-dot" aria-label="Tampilkan banner '+(i+1)+'"></button>').join('');
  const dots=[...dotsWrap.querySelectorAll('.ski-dot')];
  function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+index*100+'%)';dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===index)));slides.forEach((s,j)=>{s.setAttribute('aria-hidden',String(j!==index));s.querySelectorAll('a').forEach(a=>a.tabIndex=j===index?0:-1)})}
- function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();if(!reduce)timer=setInterval(()=>show(index+1),5000)}
- dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));
- prev.addEventListener('click',()=>{show(index-1);start()});next.addEventListener('click',()=>{show(index+1);start()});
- slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);
- slider.addEventListener('focusin',stop);slider.addEventListener('focusout',e=>{if(!slider.contains(e.relatedTarget))start()});
+ // Autoplay tetap berjalan setiap 5 detik: tidak dijeda saat hover, fokus, swipe, atau preferensi reduced-motion.
+ dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+ prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
  slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
- slider.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){show(index+(dx<0?1:-1));start()}startX=null},{passive:true});
- show(0);start();
+ slider.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));startX=null},{passive:true});
+ show(0);
+ window.setInterval(()=>show(index+1),5000);
 })();
 </script>
 </body></html>
