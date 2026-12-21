@@ -185,13 +185,22 @@ document.querySelectorAll('.product').forEach(card=>card.addEventListener('click
  dotsWrap.innerHTML=slides.map((_,i)=>'<button type="button" class="ski-dot" aria-label="Tampilkan banner '+(i+1)+'"></button>').join('');
  const dots=[...dotsWrap.querySelectorAll('.ski-dot')];
  function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+index*100+'%)';dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===index)));slides.forEach((s,j)=>{s.setAttribute('aria-hidden',String(j!==index));s.querySelectorAll('a').forEach(a=>a.tabIndex=j===index?0:-1)})}
- // Autoplay tetap berjalan setiap 5 detik: tidak dijeda saat hover, fokus, swipe, atau preferensi reduced-motion.
+ // Loop terus-menerus tiap 5 detik; tidak dijeda oleh hover, fokus, sentuhan, atau reduced-motion.
  dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
  prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
  slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
  slider.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));startX=null},{passive:true});
  show(0);
- window.setInterval(()=>show(index+1),5000);
+ const intervalMs=5000;
+ let lastAdvance=Date.now();
+ function advanceIfDue(){
+  const now=Date.now();
+  const steps=Math.floor((now-lastAdvance)/intervalMs);
+  if(steps>0){show(index+steps);lastAdvance+=steps*intervalMs;}
+ }
+ window.setInterval(advanceIfDue,250);
+ document.addEventListener('visibilitychange',advanceIfDue);
+ window.addEventListener('pageshow',advanceIfDue);
 })();
 </script>
 </body></html>
