@@ -112,13 +112,13 @@ footer{background:#101b36;color:#d7deec;padding:38px 0 18px}.footgrid{display:gr
 
 .instagram-link{display:flex!important;align-items:center;gap:8px;width:max-content;color:#ffb36f!important;font-weight:800}.instagram-link:hover{color:#fff!important}.instagram-icon{width:18px;height:18px;flex:none}
 .header-instagram{position:absolute;top:10px;right:0;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid #fff;border-radius:12px;color:#fff;background:linear-gradient(135deg,#833ab4 0%,#c13584 38%,#e1306c 65%,#f77737 100%);box-shadow:0 3px 10px rgba(193,53,132,.32);transition:transform .2s,box-shadow .2s}.header-instagram:hover{color:#fff;transform:scale(1.1);box-shadow:0 5px 15px rgba(225,48,108,.45)}.header-instagram svg{width:22px;height:22px;display:block}@media(max-width:850px){.header-instagram{right:0;top:9px;margin-left:0;width:36px;height:36px}}
-</style>
+.search-shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.search-shortcuts-label{font-size:11px;color:var(--muted);font-weight:800}.search-shortcut{border:1px solid #dfe4ec;background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;font:800 11px "DM Sans",sans-serif;cursor:pointer;transition:.2s}.search-shortcut:hover{border-color:#f2a15e;background:#fff5ec;color:#b45a17}@media(max-width:560px){.search-shortcuts{gap:6px;margin-top:9px}.search-shortcut{padding:7px 11px;font-size:10px}}</style>
 </head>
 <body>
 <div class="announce">✦ SKI DIGITAL PRINTING MALANG <span>— Solusi cetak & media promosi untuk bisnis Anda</span></div>
 <header><div class="wrap nav"><a class="brand" href="#"><img class="brandmark" src="/logo-ski.svg" alt="Logo SKI"><span>ANUGRAH PRINTING<small>CETAK • PROMOSI • KREATIF</small></span></a><nav class="links"><a href="#katalog">Shop</a><a href="#proses">Cara Pesan</a><a href="#footer">Kontak</a><a class="header-instagram" href="https://www.instagram.com/anugrahprinting.mlg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Anugrah Printing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a></nav></div></header>
 <a class="floating-order" href="https://wa.me/6289606204739?text=Halo%20Admin%20SKI%20Digital%20Printing%2C%20saya%20ingin%20melakukan%20pemesanan.%20Mohon%20informasi%20produk%2C%20harga%2C%20dan%20proses%20pemesanan.%20Terima%20kasih." target="_blank" rel="noopener noreferrer" aria-label="Pesan sekarang melalui WhatsApp"><span class="wa-icon">☏</span><span>Pesan Sekarang</span><span aria-hidden="true">↗</span></a>
-<div class="searcharea"><div class="wrap"><div class="searchrow"><div class="searchbox"><span>⌕</span><input id="searchProduct" type="search" placeholder="Cari stiker, banner, tumbler, spanduk..."><button class="btn dark" id="searchBtn">Cari</button></div></div></div></div>
+<div class="searcharea"><div class="wrap"><div class="searchrow"><div class="searchbox"><span>⌕</span><input id="searchProduct" type="search" placeholder="Cari stiker, banner, tumbler, spanduk..."><button class="btn dark" id="searchBtn">Cari</button></div></div><div class="search-shortcuts" aria-label="Shortcut kategori"><span class="search-shortcuts-label">Populer:</span><button type="button" class="search-shortcut" data-term="Banner">Banner</button><button type="button" class="search-shortcut" data-term="X-Banner">X-Banner</button><button type="button" class="search-shortcut" data-term="Stiker">Stiker</button><button type="button" class="search-shortcut" data-term="Kartu Nama">Kartu Nama</button></div></div></div>
 <main>
 <section class="hero ski-slider-section"><div class="wrap">
 <div class="ski-slider" id="skiSlider" aria-roledescription="carousel" aria-label="Promosi SKI Digital Printing">
@@ -166,6 +166,7 @@ function searchAndJump(){
  }
 }
 el('searchBtn').addEventListener('click',searchAndJump);
+document.querySelectorAll('.search-shortcut').forEach(button=>button.addEventListener('click',()=>{el('searchProduct').value=button.dataset.term;searchAndJump()}));
 el('searchProduct').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAndJump()}});
 document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>{el('searchProduct').value=b.dataset.value;filterProducts(b.dataset.value,'all')}));
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterProducts('',b.dataset.filter)}));
